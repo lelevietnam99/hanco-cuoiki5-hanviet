@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn thi Hán Cổ - Kinh Di Giáo</title>
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #2E7D32;
+            --bg-color: #f9fbf9;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #1b5e20;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 10px;
+            font-size: 1.4em;
+        }
+        .text-section {
+            margin-bottom: 40px;
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        .hanzi-text {
+            font-size: 2.2em;
+            color: var(--primary-color);
+            line-height: 1.8;
+            font-family: "Kaiti", "STKaiti", serif;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        .translation-box {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-left: 5px solid var(--primary-color);
+            margin-top: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        .translation-box.active {
+            display: block;
+        }
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 0.95em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #1b5e20;
+        }
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .vocab-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fff;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .vocab-hanzi-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 100px;
+        }
+        .stroke-box {
+            width: 100px;
+            height: 100px;
+            background: #fafafa;
+            border: 1px dashed #ccc;
+            border-radius: 4px;
+        }
+        .vocab-info h3 {
+            margin: 0 0 10px 0;
+            color: #d32f2f;
+            font-size: 1.4em;
+            border: none;
+            padding: 0;
+        }
+        .vocab-info p {
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+        .animate-btn {
+            background: #f5f5f5;
+            color: #333;
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            font-size: 0.8em;
+            border-radius: 4px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .animate-btn:hover { background: #e0e0e0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Ôn Tập Hán Cổ: Kinh Di Giáo</h1>
+
+    <div class="text-section">
+        <h2>1. Tri Túc Chi Pháp</h2>
+        <div class="hanzi-text">
+            知足之法即是富、樂、安隱之處。<br>
+            知足之人，雖臥地上猶為安樂。<br>
+            不知足者，雖處天堂亦不稱意。<br>
+            不知足者雖富而貧，知足之人雖貧而富。
+        </div>
+        
+        <button class="btn" onclick="toggleTranslation('phienam-1')">Ẩn/Hiện Phiên âm</button>
+        <button class="btn" onclick="toggleTranslation('dichnghia-1')">Ẩn/Hiện Dịch nghĩa</button>
+
+        <div id="phienam-1" class="translation-box">
+            <strong>Phiên âm:</strong><br>
+            Tri túc chi pháp tức thị phú, lạc, an ổn chi xứ.<br>
+            Tri túc chi nhân tuy ngọa địa thượng du vi an lạc.<br>
+            Bất tri túc giả, tuy xử thiên đường diệc bất xứng ý!<br>
+            Bất tri túc giả, tuy phú nhi bần, tri túc chi nhân, tuy bần nhi phú.
+        </div>
+
+        <div id="dichnghia-1" class="translation-box">
+            <strong>Dịch nghĩa:</strong><br>
+            Pháp biết đủ chính là chỗ giàu có, vui vẻ, an ổn.<br>
+            Người biết đủ dù nằm trên mặt đất, vẫn thấy yên vui.<br>
+            Người không biết đủ, dù ở trên cảnh trời cũng chưa thỏa ý.<br>
+            Kẻ không biết đủ, tuy giàu mà nghèo. Người biết đủ, tuy nghèo mà giàu.
+        </div>
+    </div>
+
+    <div class="text-section">
+        <h2>2. Nhiếp Tâm Tức Định</h2>
+        <div class="hanzi-text">
+            汝等比丘，若攝心者，心則在定，心在定故，能知世間生滅法相，是故汝等，常當精勤，修習諸定，若得定者，心則不亂，譬如惜水之家，善治堤塘。行者亦爾。
+        </div>
+        
+        <button class="btn" onclick="toggleTranslation('phienam-2')">Ẩn/Hiện Phiên âm</button>
+        <button class="btn" onclick="toggleTranslation('dichnghia-2')">Ẩn/Hiện Dịch nghĩa</button>
+
+        <div id="phienam-2" class="translation-box">
+            <strong>Phiên âm:</strong><br>
+            Nhữ đẳng Tỳ-kheo! Nhược nhiếp tâm giả, tâm tắc tại định. Tâm tại định cố, năng tri thế gian sanh diệt pháp tướng. Thị cố nhữ đẳng thường đương tinh cần, tu tập chư định. Nhược đắc định giả, tâm tắc bất loạn. Thí như tích thủy chi gia, thiện trị đê đường. Hành giả diệc nhĩ.
+        </div>
+
+        <div id="dichnghia-2" class="translation-box">
+            <strong>Dịch nghĩa:</strong><br>
+            Tỳ-kheo các ông! Nếu người nhiếp tâm thì tâm được định. Nhờ tâm được định, có thể biết được các tướng của pháp sanh diệt ở thế gian. Vậy nên các ông thường phải tinh tấn tu tập các phép định. Nếu người được định thì tâm chẳng tán loạn. Ví như người muốn giữ nước, phải khéo đắp sửa bờ đê. Người tu hành cũng thế.
+        </div>
+    </div>
+    <div class="text-section">
+        <h2>3. Niệm Phật Trọng Ân</h2>
+        <div class="hanzi-text">
+            云何念佛重恩？謂我釋迦如來，最初發心，為我等故，行菩薩道，經無量劫，備受諸苦。<br>
+            我造業時，佛則哀憐，方便教化，而我愚癡，不知信受。
+        </div>
+        
+        <button class="btn" onclick="toggleTranslation('phienam-3')">Ẩn/Hiện Phiên âm</button>
+        <button class="btn" onclick="toggleTranslation('dichnghia-3')">Ẩn/Hiện Dịch nghĩa</button>
+
+        <div id="phienam-3" class="translation-box">
+            <strong>Phiên âm:</strong><br>
+            Vân hà niệm Phật trọng ân? Vị ngã Thích Ca Như Lai tối sơ phát tâm, vị ngã đẳng cố, hành Bồ Tát đạo, kinh vô lượng kiếp, bị thọ chư khổ.<br>
+            Ngã tạo nghiệp thời, Phật tắc ai lân, phương tiện giáo hóa, nhi ngã ngu si, bất tri tín thọ.
+        </div>
+
+        <div id="dichnghia-3" class="translation-box">
+            <strong>Dịch nghĩa:</strong><br>
+            Thế nào là nhớ nghĩ ơn nặng của Phật? Đức Thích Ca Như Lai chúng ta khi mới phát tâm vì tất cả chúng sanh mà tu hành đạo Bồ tát, trải qua vô lượng kiếp, nếm đủ mọi cay đắng gian lao.<br>
+            Khi ta gây nghiệp, ngài xót xa tìm cách giáo hóa, nhưng ta u mê chẳng chịu tin nhận.
+        </div>
+    </div>
+    <div class="text-section">
+        <h2>4. Ký Dĩ Xuất Gia</h2>
+        <div class="hanzi-text">
+            今我等既已出家，濫稱釋子，忝號沙門。<br>
+            甘旨不供，祭掃不給。生不能養其口體，死不能導其神靈。<br>
+            於世間則為大損，於出世又無實益，兩途既失，重罪難逃。
+        </div>
+        
+        <button class="btn" onclick="toggleTranslation('phienam-4')">Ẩn/Hiện Phiên âm</button>
+        <button class="btn" onclick="toggleTranslation('dichnghia-4')">Ẩn/Hiện Dịch nghĩa</button>
+
+        <div id="phienam-4" class="translation-box">
+            <strong>Phiên âm:</strong><br>
+            Kim ngã đẳng ký dĩ xuất gia, lạm xưng Thích tử, thiểm hiệu Sa môn.<br>
+            Cam chỉ bất cung, tế tảo bất cấp, sanh bất năng dưỡng kỳ khẩu thể, tử bất năng đạo kỳ thần linh.<br>
+            Ư thế gian tắc vi đại tổn, ư xuất thế hựu vô thật ích, lưỡng đồ ký thất, trọng tội nan đào.
+        </div>
+
+        <div id="dichnghia-4" class="translation-box">
+            <strong>Dịch nghĩa:</strong><br>
+            Nay chúng ta đã xuất gia, lạm xưng Thích tử, nhục hiệu Sa Môn.<br>
+            Ngọt bùi không cung cấp, giỗ chạp chẳng chu toàn. Lúc còn sống ta đã không chăm lo được miếng cơm manh áo, khi chết rồi ta lại chẳng tiếp dẫn giác linh.<br>
+            Đối với thế gian ta là kẻ ăn hại, về mặt xuất thế ta cũng chẳng ích chi, hai đường đều mất, tội nặng khó thoát.
+        </div>
+    </div>
+    <div class="text-section">
+        <h2>5. Thật Trí Tuệ Giả</h2>
+        <div class="hanzi-text">
+            實智慧者，則是度老病死海堅牢船也，亦是無明黑暗大明燈也，一切病苦之良藥也，伐煩惱樹者之利斧也。是故汝等，當以聞思修慧而自增益。
+        </div>
+        
+        <button class="btn" onclick="toggleTranslation('phienam-5')">Ẩn/Hiện Phiên âm</button>
+        <button class="btn" onclick="toggleTranslation('dichnghia-5')">Ẩn/Hiện Dịch nghĩa</button>
+
+        <div id="phienam-5" class="translation-box">
+            <strong>Phiên âm:</strong><br>
+            Thật trí tuệ giả tắc thị độ lão bệnh tử hải kiên lao thuyền dã, diệc thị vô minh hắc ám đại minh đăng dã; nhất thiết bệnh giả chi lương dược dã; phạt phiền não thọ chi lợi phủ dã. Thị cố nhữ đẳng đương dĩ văn tư tu huệ nhi tự tăng ích.
+        </div>
+
+        <div id="dichnghia-5" class="translation-box">
+            <strong>Dịch nghĩa:</strong><br>
+            Trí tuệ thật là chiếc thuyền bền chắc đưa người vượt qua biển già, bệnh, chết; lại như ngọn đèn lớn sáng chiếu soi chỗ vô minh đen tối; cũng là món thuốc hay trị được hết thảy bệnh tật; cũng là chiếc búa bén đốn ngã cây phiền não. Vậy nên các ông phải dùng trí huệ nghe biết, suy xét, tu tập mà tự làm tăng thêm phần ích lợi.
+        </div>
+    </div>
+
+    <div class="text-section">
+        <h2>6. Chế Ngự Ngũ Căn</h2>
+        <div class="hanzi-text">
+            汝等比丘，已能住戒，當制五根，勿令放逸，入於五欲。<br>
+            譬如牧牛之人，執杖視之，不令縱逸，犯人苗稼。<br>
+            若縱五根，非唯五欲，將無涯畔，不可制也。
+        </div>
+        
+        <button class="btn" onclick="toggleTranslation('phienam-6')">Ẩn/Hiện Phiên âm</button>
+        <button class="btn" onclick="toggleTranslation('dichnghia-6')">Ẩn/Hiện Dịch nghĩa</button>
+
+        <div id="phienam-6" class="translation-box">
+            <strong>Phiên âm:</strong><br>
+            Nhữ đẳng Tỳ kheo! Dĩ năng trụ giới, đương chế ngũ căn, vật linh phóng dật, nhập ư ngũ dục.<br>
+            Thí như mục ngưu chi nhân, chấp trượng thị chi, bất linh túng dật, phạm nhân miêu giá.<br>
+            Nhược túng ngũ căn, phi duy ngũ dục tương vô nhai bạn, bất khả chế dã.
+        </div>
+
+        <div id="dichnghia-6" class="translation-box">
+            <strong>Dịch nghĩa:</strong><br>
+            Tỳ kheo các ông! Đã có thể trụ yên nơi giới rồi, nên chế ngự năm căn, chớ để phóng dật, chạy theo năm dục.<br>
+            Ví như người chăn bò, cầm gậy canh giữ, chẳng để cho tự do chạy bậy, xâm phạm ruộng người.<br>
+            Nếu buông thả năm căn, thì không chỉ có năm thứ dục lạc, mà có thể sẽ không còn giới hạn, không thể kềm chế.
+        </div>
+    </div>
+    <div class="text-section">
+        <h2>7. Như Thị Tư Duy</h2>
+        <div class="hanzi-text">
+            如是思惟，向使不種善根，何以得聞佛法？<br>
+            不聞佛法，焉知常受佛恩？此恩此德，邱山難喻。<br>
+            自非發廣大心，行菩薩道，建立佛法，救度眾生，縱使粉骨碎身，豈能酬答？
+        </div>
+        
+        <button class="btn" onclick="toggleTranslation('phienam-7')">Ẩn/Hiện Phiên âm</button>
+        <button class="btn" onclick="toggleTranslation('dichnghia-7')">Ẩn/Hiện Dịch nghĩa</button>
+
+        <div id="phienam-7" class="translation-box">
+            <strong>Phiên âm:</strong><br>
+            Như thị tư duy, hướng sử bất chủng thiện căn, hà dĩ đắc văn Phật pháp!<br>
+            Bất văn Phật pháp, yên tri thường thọ Phật ân! Thử ân thử đức, khâu sơn nan dụ!<br>
+            Tự phi phát quảng đại tâm, hành Bồ Tát đạo, kiến lập Phật pháp, cứu độ chúng sanh, túng sử phấn cốt toái thân, khởi năng thù đáp!
+        </div>
+
+        <div id="dichnghia-7" class="translation-box">
+            <strong>Dịch nghĩa:</strong><br>
+            Suy nghĩ như thế thì mới rõ lẽ: Giả sử quá khứ ta không trồng căn lành, thì sao nghe được Phật pháp?<br>
+            Không nghe Phật pháp thì làm sao biết mình thường thọ Phật ân? Ân ấy đức ấy, non khâu khó sánh.<br>
+            Trừ khi tự mình phát tâm rộng lớn, hành đạo bồ tát, xây dựng đạo tràng, cứu độ chúng sanh, dù cho bị thịt nát xương tan, cũng khó mà đền đáp cho xứng.
+        </div>
+    </div>
+    <div class="text-section">
+        <h2>8. Nhược Hữu Trí Huệ</h2>
+        <div class="hanzi-text">
+            汝等比丘，若有智慧則無貪著，常自省察不令有失。<br>
+            是則於我法中能得解脫，<br>
+            若不爾者，既非道人又非白衣，無所名也。
+        </div>
+        
+        <button class="btn" onclick="toggleTranslation('phienam-8')">Ẩn/Hiện Phiên âm</button>
+        <button class="btn" onclick="toggleTranslation('dichnghia-8')">Ẩn/Hiện Dịch nghĩa</button>
+
+        <div id="phienam-8" class="translation-box">
+            <strong>Phiên âm:</strong><br>
+            Nhữ đẳng Tỳ-kheo! Nhược hữu trí huệ, tắc vô tham trước, thường tự tỉnh sát, bất linh hữu thất.<br>
+            Thị tắc ư ngã pháp trung, năng đắc giải thoát.<br>
+            Nhược bất nhĩ giả, ký phi đạo nhân, hựu phi bạch y, vô sở danh dã.
+        </div>
+
+        <div id="dichnghia-8" class="translation-box">
+            <strong>Dịch nghĩa:</strong><br>
+            “Tỳ-kheo các ông! Nếu có trí huệ thì không tham đắm, vướng mắc. Thường tự xét mình, chẳng để có sai sót.<br>
+            Như vậy thì ở trong pháp ta có thể được giải thoát.<br>
+            Nếu chẳng được vậy, thì chẳng phải người tu đạo, cũng chẳng phải người thế tục, chẳng có tên để gọi.”
+        </div>
+    </div>
+    <div class="text-section">
+        <h2>9. Đương Hảo Chế Tâm</h2>
+        <div class="hanzi-text">
+            此五根者，心為其主。是故汝等，當好制心。<br>
+            心之可畏，甚於毒蛇、惡獸、怨賊；大火越逸，未足喻也。<br>
+            譬如有人，手執蜜器，動轉輕躁，但觀於蜜，不見深坑。
+        </div>
+        
+        <button class="btn" onclick="toggleTranslation('phienam-9')">Ẩn/Hiện Phiên âm</button>
+        <button class="btn" onclick="toggleTranslation('dichnghia-9')">Ẩn/Hiện Dịch nghĩa</button>
+
+        <div id="phienam-9" class="translation-box">
+            <strong>Phiên âm:</strong><br>
+            Thử ngũ căn giả, tâm vi kỳ chủ. Thị cố nhữ đẳng đương hảo chế tâm.<br>
+            Tâm chi khả úy, thậm ư độc xà, ác thú, oán tặc. Đại hỏa việt dật, vị túc dụ dã.<br>
+            Thí như hữu nhân, thủ chấp mật khí, động chuyển khinh táo, đản quan ư mật, bất kiến thâm khanh.
+        </div>
+
+        <div id="dichnghia-9" class="translation-box">
+            <strong>Dịch nghĩa:</strong><br>
+            Năm căn này, tâm là chủ của nó. Vậy nên các ông phải khéo chế ngự tâm.<br>
+            Tâm rất đáng sợ, hơn cả rắn độc, thú dữ, kẻ giặc thù, nạn lửa lớn tràn lan... Những thí dụ như thế cũng còn chưa đủ.<br>
+            Thí như có người tay cầm bát mật, đi lại nhanh nhẹn, mắt chỉ nhìn vào bát mật nên chẳng thấy cái hố sâu.
+        </div>
+    </div>
+    <div class="text-section">
+        <h2>10. Ai Ai Phụ Mẫu</h2>
+        <div class="hanzi-text">
+            哀哀父母，生我劬勞，十月三年，懷胎乳哺，推乾去濕，嚥苦吐甘。<br>
+            才得成人，指望紹繼門風，供承祭祀。<br>
+            今我等既已出家，濫稱釋子，忝號沙門。
+        </div>
+        
+        <button class="btn" onclick="toggleTranslation('phienam-10')">Ẩn/Hiện Phiên âm</button>
+        <button class="btn" onclick="toggleTranslation('dichnghia-10')">Ẩn/Hiện Dịch nghĩa</button>
+
+        <div id="phienam-10" class="translation-box">
+            <strong>Phiên âm:</strong><br>
+            Ai ai phụ mẫu, sanh ngã cù lao, thập nguyệt tam niên, hoài thai nhũ bộ; thôi can khứ thấp, yến khổ thổ cam,<br>
+            tài đắc thành nhân, chỉ vọng thiệu kế môn phong, cung thừa tế tự.<br>
+            Kim ngã đẳng ký dĩ xuất gia, lạm xưng Thích tử, thiểm hiệu Sa môn.
+        </div>
+
+        <div id="dichnghia-10" class="translation-box">
+            <strong>Dịch nghĩa:</strong><br>
+            Thương thay cha mẹ, sanh ta nhọc nhằn, mười tháng cưu mang, ba năm bú mớm, bên ướt mẹ nằm, bên ráo con lăn, ngậm đắng nuốt cay, ngọt bùi chẳng tưởng, cực nhọc như vậy,<br>
+            ta mới thành người. Hy vọng về sau, tiếp nối gia phong, lo phần tế tự.<br>
+            Vậy mà nay ta lại đi xuất gia, lạm xưng thích tử, nhục hiệu Sa Môn.
+        </div>
+    </div>
+    <div class="text-section">
+        <h2>Chiết tự & Bút thuận trọng tâm</h2>
+        <p><i>* Bấm "Xem bút thuận" để xem cách viết từng nét. Việc luyện viết sẽ giúp bạn nhớ mặt chữ Hán cổ tốt hơn rất nhiều.</i></p>
+        <div class="vocab-grid">
+            
+            <div class="vocab-card">
+                <div class="vocab-hanzi-box">
+                    <svg id="char-zhi" class="stroke-box"></svg>
+                    <button class="animate-btn" id="btn-zhi">Xem bút thuận</button>
+                </div>
+                <div class="vocab-info">
+                    <h3>知 - Tri (Biết)</h3>
+                    <p><strong>Cấu tạo:</strong> Bộ <b>Thỉ</b> (矢 - mũi tên) + bộ <b>Khẩu</b> (口 - miệng).</p>
+                    <p><strong>Chiết tự:</strong> Lời nói phát ra từ miệng (khẩu) nhanh và chính xác đi thẳng đến đích như mũi tên (thỉ). Thể hiện sự hiểu biết thấu đáo.</p>
+                </div>
+            </div>
+
+            <div class="vocab-card">
+                <div class="vocab-hanzi-box">
+                    <svg id="char-zu" class="stroke-box"></svg>
+                    <button class="animate-btn" id="btn-zu">Xem bút thuận</button>
+                </div>
+                <div class="vocab-info">
+                    <h3>足 - Túc (Đủ)</h3>
+                    <p><strong>Cấu tạo:</strong> Bộ <b>Túc</b> (足) cũng chính là chữ.</p>
+                    <p><strong>Chiết tự:</strong> Hình ảnh từ phần hông xuống bàn chân. Nghĩa gốc là "cái chân", sau chuyển thành sự "đầy đủ" (bước chân đã đứng vững).</p>
+                </div>
+            </div>
+
+            <div class="vocab-card">
+                <div class="vocab-hanzi-box">
+                    <svg id="char-fu" class="stroke-box"></svg>
+                    <button class="animate-btn" id="btn-fu">Xem bút thuận</button>
+                </div>
+                <div class="vocab-info">
+                    <h3>富 - Phú (Giàu)</h3>
+                    <p><strong>Cấu tạo:</strong> Bộ <b>Miên</b> (宀 - nhà) + <b>Nhất</b> (一) + <b>Khẩu</b> (口 - miệng) + <b>Điền</b> (田 - ruộng).</p>
+                    <p><strong>Chiết tự:</strong> Dưới mái nhà (宀) có một (一) miệng ăn (口) nhưng lại sở hữu cả một thửa ruộng (田) to. Thể hiện sự no ấm, dư dả.</p>
+                </div>
+            </div>
+
+            <div class="vocab-card">
+                <div class="vocab-hanzi-box">
+                    <svg id="char-pin" class="stroke-box"></svg>
+                    <button class="animate-btn" id="btn-pin">Xem bút thuận</button>
+                </div>
+                <div class="vocab-info">
+                    <h3>貧 - Bần (Nghèo)</h3>
+                    <p><strong>Cấu tạo:</strong> Chữ <b>Phân</b> (分 - chia cắt) + bộ <b>Bối</b> (貝 - tiền tài).</p>
+                    <p><strong>Chiết tự:</strong> Tiền bạc tài sản (貝) mà bị chia năm xẻ bảy (分), mỗi nơi một chút thì sẽ trở nên khốn khó, nghèo nàn.</p>
+                </div>
+            </div>
+
+            <div class="vocab-card">
+                <div class="vocab-hanzi-box">
+                    <svg id="char-she" class="stroke-box"></svg>
+                    <button class="animate-btn" id="btn-she">Xem bút thuận</button>
+                </div>
+                <div class="vocab-info">
+                    <h3>攝 - Nhiếp (Thu gom)</h3>
+                    <p><strong>Cấu tạo:</strong> Bộ <b>Thủ</b> (扌- tay) + chữ <b>Nhiếp</b> (聶 - nói thầm/ghé tai).</p>
+                    <p><strong>Chiết tự:</strong> Dùng tay (thủ) để thu gom, gom góp lại. Nhiếp tâm (攝心) nghĩa là thu gom tâm trí đang tán loạn tụ lại một chỗ.</p>
+                </div>
+            </div>
+
+            <div class="vocab-card">
+                <div class="vocab-hanzi-box">
+                    <svg id="char-hui" class="stroke-box"></svg>
+                    <button class="animate-btn" id="btn-hui">Xem bút thuận</button>
+                </div>
+                <div class="vocab-info">
+                    <h3>慧 - Tuệ (Sáng suốt)</h3>
+                    <p><strong>Cấu tạo:</strong> Chữ <b>Tuệ</b> (彗 - cái chổi) + bộ <b>Tâm</b> (心 - trái tim/tâm trí).</p>
+                    <p><strong>Chiết tự:</strong> Dùng cái chổi (彗) quét sạch những phiền não, vô minh trong tâm (心), làm cho tâm trí trở nên sáng suốt, tỏ tường.</p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<script>
+    // Hàm ẩn hiện bản dịch / phiên âm
+    function toggleTranslation(id) {
+        const element = document.getElementById(id);
+        element.classList.toggle('active');
+    }
+
+    // Cấu hình chung cho Hanzi Writer
+    const writerConfig = {
+        width: 100,
+        height: 100,
+        padding: 5,
+        strokeAnimationSpeed: 1,
+        delayBetweenStrokes: 100,
+        showOutline: true
+    };
+
+    // Khởi tạo các chữ Hán
+    const chars = [
+        { id: 'zhi', char: '知' },
+        { id: 'zu', char: '足' },
+        { id: 'fu', char: '富' },
+        { id: 'pin', char: '貧' },
+        { id: 'she', char: '攝' },
+        { id: 'hui', char: '慧' }
+    ];
+
+    chars.forEach(item => {
+        // Vẽ chữ lên SVG
+        let writer = HanziWriter.create('char-' + item.id, item.char, writerConfig);
+        // Gắn sự kiện click cho nút "Xem bút thuận"
+        document.getElementById('btn-' + item.id).addEventListener('click', function() {
+            writer.animateCharacter();
+        });
+    });
+</script>
+
+</body>
+</html>
